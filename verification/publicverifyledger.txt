@@ -1,3 +1,4 @@
+Conformance check, published files: https://exceptionos-verifyledger-tv.pages.dev/
 PASS    S1 site.url: The URL leads to a published agent-manifest.json (§3.2, §3.3)
 PASS    S2 site.https: The site uses HTTPS (§3.2, §3.3)
 PASS    M1 manifest.read: agent-manifest.json is a public JSON object (§3.3)
