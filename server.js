@@ -1,5 +1,6 @@
 import { origins } from "./build.js";
-import { chat, brief } from "./model.js";
+import { hint,labels } from "./web/conversation.js";
+import { chat, brief,infer } from "./model.js";
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -24,6 +25,14 @@ for (const [site, origin] of origins.entries()) {
             if (raw.length > 120000) throw Error("Too large");
           }
           const body = JSON.parse(raw);
+          if(route==="/intent" && !site){
+            const q=String(body.q||"").slice(0,320)
+            const prediction=await infer("Classify this insurance case follow-up in "+labels[body.lang]+". Choose compare for discrepancies, next for advice, year for dates, amount for figures or help if unrelated. Previous question: "+String(body.previous||"").slice(0,320)+" Current question: "+q,["compare","next","amount","year","help"])
+            const intent=hint(q)==="help"?prediction:hint(q)
+            res.setHeader("Content-Type","application/json")
+            return res.end(JSON.stringify({intent,prediction}))
+          }
+
           if (route === "/v1/chat/completions") return await chat(body, res);
           if (route === "/brief" && get(body.id)) {
             const note = await brief(String(body.reason).slice(0, 220));

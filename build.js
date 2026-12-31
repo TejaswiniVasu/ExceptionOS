@@ -128,7 +128,7 @@ for (const [site, brand] of roles.entries()) {
         instructions:
           "You are the " +
           agent +
-          ". Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+          ". Detect the latest user language (English, Hindi, Kannada, Tamil, Telugu, Marathi or Bengali). Reply in that language and script unless explicitly asked otherwise. Preserve IDs and figures. Use context for follow-ups. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
         tools: i
           ? ["website_" + names[i]]
           : site

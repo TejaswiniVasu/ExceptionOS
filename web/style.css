@@ -834,3 +834,4 @@ dialog h2 {
     transition: none !important;
   }
 }
+.caseChat{margin-bottom:20px}.caseChat small{color:#52638a;line-height:2}.caseChat input{flex:1;min-width:120px}.caseChat button{background:#5344dd;color:white;padding:11px 22px;border-radius:10px}.caseChat [role=log]{max-height:345px;overflow:auto;margin:14px 0;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}.caseChat [role=log]>div{padding:12px 18px;border-radius:14px;margin:7px 0;background:#edf3fa;width:fit-content;max-width:93%}.caseChat [role=log]>div:nth-child(odd){margin-left:auto;background:#4234bb;color:white}

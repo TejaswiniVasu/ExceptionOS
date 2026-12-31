@@ -40,6 +40,44 @@ let db = JSON.parse(localStorage.getItem(key) || "null") || {
   timer,
   partnerState = ["Checking", "Checking", "Checking"];
 const liveEvents = [];
+import {detect,labels,answer,hint} from './conversation.js'
+const chats=new Map()
+function caseChat(){
+ const panel=document.createElement('section')
+ panel.className='panel caseChat'
+ panel.innerHTML='<div class="spread"><h2>Case conversation · '+id+'</h2><select aria-label="Reply language"><option value="-1">Auto detect</option>'+labels.map((x,i)=>'<option value="'+i+'">'+x+'</option>').join('')+'</select></div><small>'+labels.join('  ·  ')+'</small><div role="log"></div><form class="actions"><input required maxlength="320" placeholder="Ask about the difference, years, amounts or next step" aria-label="Case question"><button>Ask</button></form><small class="mode"></small>'
+ const log=panel.querySelector('[role=log]'),input=panel.querySelector('input'),mode=panel.querySelector('.mode'),key=id
+ if(!chats.has(key))chats.set(key,{turns:[],lang:0})
+ const state=chats.get(key)
+ function show(){
+  log.replaceChildren()
+  for(const txt of state.turns){const box=document.createElement('div');box.textContent=txt;log.append(box)}
+  log.scrollTop=log.scrollHeight
+ }
+ show()
+ mode.textContent=hosted?'Offline case guide · For open questions use the network assistant.':'Local AI · Read only · Synthetic cases'
+ panel.querySelector('form').onsubmit=async e=>{
+  e.preventDefault()
+  const q=input.value.trim()
+  if(!q||input.disabled)return
+  const manual=Number(panel.querySelector('select').value)
+  const lang=state.lang=manual<0?detect(q,state.lang):manual
+  state.turns.push(q);input.value='';input.disabled=true;show()
+  let intent=hint(q)
+  mode.textContent='Reading case…'
+  let engine='Offline guide'
+  if(!hosted)try{
+   const res=await fetch('/intent',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q,previous:state.turns.at(-3),lang}),signal:AbortSignal.timeout(25000)})
+   if(!res.ok)throw Error()
+   intent=(await res.json()).intent;engine='Local AI'
+  }catch{}
+  state.turns.push(labels[lang]+'  ·  '+engine+'\n'+answer(lang,intent,db.rows[key]?.evidence))
+  state.turns=state.turns.slice(-16);show();input.disabled=false;input.focus()
+  mode.textContent='Read only · '+key
+ }
+ return panel
+}
+
 function expire() {
   if (db.rule.active && db.rule.expires && Date.now() >= db.rule.expires) {
     db.rule = { version: db.rule.version + 1, active: false };
@@ -430,6 +468,7 @@ function render() {
       : page === "Investigation"
         ? investigate()
         : other();
+  if(!site && page==="Assistant") el.prepend(caseChat());
   $("#assistant").classList.toggle("visible", page === "Assistant");
   lucide.createIcons();
 }
