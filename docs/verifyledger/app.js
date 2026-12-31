@@ -790,6 +790,7 @@ render();
 Promise.all(
   origins.map(async (o, i) => {
     try {
+      if (i !== site) { partnerState[i] = "On request"; return; }
       await discover(i);
     } catch {
       partnerState[i] = "Unavailable";
