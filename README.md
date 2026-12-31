@@ -62,3 +62,11 @@ node ../../work/reference/conformance/check_site.mjs http://127.0.0.1:4870/ --lo
 Local HTTP is permitted for testing with a warning. A local pass does not establish public eligibility.
 
 
+
+## Run evidence
+
+[Public hub](verification/public.txt) · [BrokerDesk](verification/publicbrokerdesk.txt) · [VerifyLedger](verification/publicverifyledger.txt) · [Local model](verification/site0.txt)
+
+All three public checks passed with the real OpenRouter request skipped. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
+
+![Two reporting periods in ExceptionOS](verification/comparison.png)
