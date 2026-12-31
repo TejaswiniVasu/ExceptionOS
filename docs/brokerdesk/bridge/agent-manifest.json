@@ -1,0 +1,11 @@
+{
+  "networks": [
+    {
+      "name": "brokerdesk"
+    }
+  ],
+  "actions": {
+    "version": 1,
+    "module": "../site-actions.js"
+  }
+}

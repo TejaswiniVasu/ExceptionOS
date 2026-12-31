@@ -1,0 +1,7 @@
+PASS consent, live bridges, Qwen note, decisions, reuse, suspension, rollback, negative control, outage, 60 scenarios, trace export, mobile sites, reset, local traffic only
+OK Ask BrokerDesk for application EX-1042
+OK Ask VerifyLedger for statement EX-1042
+OK What policy applies to EX-1042?
+OK Compare evidence EX-1042
+OK Propose a rule for EX-1042
+OK Check eligibility EX-1042

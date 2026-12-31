@@ -1,0 +1,21 @@
+✔ 60 independent case IDs and expected evidence outcomes (14.596ms)
+✔ verified correction allows review only (0.1736ms)
+✔ conflict (0.137ms)
+✔ expired (0.1095ms)
+✔ name (0.1007ms)
+✔ address (0.0848ms)
+✔ missing (0.0807ms)
+✔ sameYear (0.1024ms)
+✔ wrongCase (0.1135ms)
+✔ invalid correction {"amount":1} (0.1923ms)
+✔ invalid correction {"period":2019} (0.0955ms)
+✔ invalid correction {"verified":false} (0.0882ms)
+✔ invalid correction {"id":"EX-1050"} (0.0788ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.4825

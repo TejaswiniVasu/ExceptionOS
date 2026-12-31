@@ -1,0 +1,155 @@
+{
+  "metadata": {
+    "description": "Investigate financial evidence, compare periods and inspect approved procedures.",
+    "sample_queries": [
+      "Inspect case EX-1042",
+      "Which policy applies to EX-1042?"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openrouter/free"
+  },
+  "max_steps": 9,
+  "link_labels": {
+    "https://tejaswinivasu.github.io/ExceptionOS/brokerdesk/brokerdesk": "BrokerDesk",
+    "https://tejaswinivasu.github.io/ExceptionOS/verifyledger/verifyledger": "VerifyLedger"
+  },
+  "tools": [
+    {
+      "name": "coordinator",
+      "function": {
+        "description": "Investigate financial evidence, compare periods and inspect approved procedures.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the coordinator. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_inspect_case",
+        "discrepancy_analyst",
+        "policy_specialist",
+        "learning_agent",
+        "quality_reviewer",
+        "https://tejaswinivasu.github.io/ExceptionOS/brokerdesk/brokerdesk",
+        "https://tejaswinivasu.github.io/ExceptionOS/verifyledger/verifyledger"
+      ]
+    },
+    {
+      "name": "discrepancy_analyst",
+      "function": {
+        "description": "compare evidence for the requested case",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the discrepancy_analyst. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_compare_evidence"
+      ]
+    },
+    {
+      "name": "policy_specialist",
+      "function": {
+        "description": "find policy for the requested case",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the policy_specialist. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_find_policy"
+      ]
+    },
+    {
+      "name": "learning_agent",
+      "function": {
+        "description": "propose rule for the requested case",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the learning_agent. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_propose_rule"
+      ]
+    },
+    {
+      "name": "quality_reviewer",
+      "function": {
+        "description": "check eligibility for the requested case",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the quality_reviewer. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_check_eligibility"
+      ]
+    },
+    {
+      "name": "website_inspect_case",
+      "toolbox": "website_inspect_case"
+    },
+    {
+      "name": "website_compare_evidence",
+      "toolbox": "website_compare_evidence"
+    },
+    {
+      "name": "website_find_policy",
+      "toolbox": "website_find_policy"
+    },
+    {
+      "name": "website_propose_rule",
+      "toolbox": "website_propose_rule"
+    },
+    {
+      "name": "website_check_eligibility",
+      "toolbox": "website_check_eligibility"
+    }
+  ]
+}

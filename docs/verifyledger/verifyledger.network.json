@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Verify financial statements and review corrected evidence.",
+    "sample_queries": [
+      "Verify statement EX-1042",
+      "Verify correction for EX-1042"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openrouter/free"
+  },
+  "max_steps": 9,
+  "link_labels": {},
+  "tools": [
+    {
+      "name": "verification_agent",
+      "function": {
+        "description": "Verify financial statements and review corrected evidence.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the verification_agent. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_verify_statement",
+        "website_verify_correction"
+      ]
+    },
+    {
+      "name": "website_verify_statement",
+      "toolbox": "website_verify_statement"
+    },
+    {
+      "name": "website_verify_correction",
+      "toolbox": "website_verify_correction"
+    }
+  ]
+}

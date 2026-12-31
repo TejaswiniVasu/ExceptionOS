@@ -1,0 +1,45 @@
+{
+  "brand": "ExceptionOS",
+  "networks": [
+    {
+      "name": "exceptionos",
+      "front_man": "coordinator",
+      "hocon": "./exceptionos.network.json",
+      "description": "Investigate financial evidence, compare periods and inspect approved procedures.",
+      "sample_queries": [
+        "Inspect case EX-1042",
+        "Which policy applies to EX-1042?"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://tejaswinivasu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "inspect_case",
+      "compare_evidence",
+      "find_policy",
+      "propose_rule",
+      "check_eligibility"
+    ]
+  },
+  "theme": {
+    "primary": "#3454bf"
+  }
+}

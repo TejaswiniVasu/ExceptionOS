@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "description": "Inspect insurance declarations and prepare clarification requests.",
+    "sample_queries": [
+      "Get application EX-1042",
+      "Prepare clarification for EX-1042"
+    ]
+  },
+  "llm_config": {
+    "model_name": "openrouter/free"
+  },
+  "max_steps": 9,
+  "link_labels": {},
+  "tools": [
+    {
+      "name": "broker_agent",
+      "function": {
+        "description": "Inspect insurance declarations and prepare clarification requests.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Case and question"
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the broker_agent. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+      "tools": [
+        "website_get_application",
+        "website_request_clarification"
+      ]
+    },
+    {
+      "name": "website_get_application",
+      "toolbox": "website_get_application"
+    },
+    {
+      "name": "website_request_clarification",
+      "toolbox": "website_request_clarification"
+    }
+  ]
+}

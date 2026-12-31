@@ -1,0 +1,42 @@
+{
+  "brand": "VerifyLedger",
+  "networks": [
+    {
+      "name": "verifyledger",
+      "front_man": "verification_agent",
+      "hocon": "./verifyledger.network.json",
+      "description": "Verify financial statements and review corrected evidence.",
+      "sample_queries": [
+        "Verify statement EX-1042",
+        "Verify correction for EX-1042"
+      ],
+      "tags": [
+        "agentified-website"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false
+  },
+  "allowed_peers": [
+    "https://tejaswinivasu.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": []
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "verify_statement",
+      "verify_correction"
+    ]
+  },
+  "theme": {
+    "primary": "#3454bf"
+  }
+}
