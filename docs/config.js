@@ -1,1 +1,1 @@
-export const site=0,origins=["https://tejaswinivasu.github.io/ExceptionOS","https://tejaswinivasu.github.io/ExceptionOS/brokerdesk","https://tejaswinivasu.github.io/ExceptionOS/verifyledger"],hosted=true
+export const site=0,origins=["https://tejaswinivasu.github.io/ExceptionOS","https://exceptionos-brokerdesk-tv.pages.dev","https://exceptionos-verifyledger-tv.pages.dev"],hosted=true

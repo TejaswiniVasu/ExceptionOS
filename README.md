@@ -1,12 +1,12 @@
 # ExceptionOS
 
-[Open the investigation](https://tejaswinivasu.github.io/ExceptionOS/) · [BrokerDesk](https://tejaswinivasu.github.io/ExceptionOS/brokerdesk/) · [VerifyLedger](https://tejaswinivasu.github.io/ExceptionOS/verifyledger/)
+[Open the investigation](https://tejaswinivasu.github.io/ExceptionOS/) · [BrokerDesk](https://exceptionos-brokerdesk-tv.pages.dev/) · [VerifyLedger](https://exceptionos-verifyledger-tv.pages.dev/)
 
 **Start with How it works.** Compare two financial years, approve a procedure for matching replacements, then try to reuse it when the dates agree but the amounts conflict. The guided flow runs without a key.
 
 ## Public and local editions
 
-The public static build serves three agent networks at distinct paths under GitHub Pages. This is a shared browser origin. Do not treat these paths as separate security boundaries. Optional network chat is configured for openrouter/free and requires your own key. Chat sends messages and tool results to the chosen provider. For private use choose the local edition. Use synthetic inputs only.
+The coordinator runs on GitHub Pages. BrokerDesk and VerifyLedger each run on an independent Cloudflare Pages origin. Optional network chat is configured for openrouter/free and requires your own key. Chat sends messages and tool results to the chosen provider. For private use choose the local edition. Use synthetic inputs only.
 
 Run npm run public to rebuild docs. Set BROKER_URL and VERIFY_URL to the HTTPS bases of independently deployed partners without trailing slashes to publish a split-origin configuration. Headers for Cloudflare Pages are included.
 
@@ -70,3 +70,5 @@ Local HTTP is permitted for testing with a warning. A local pass does not establ
 All three public checks passed with the real OpenRouter request skipped. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
 
 ![Two reporting periods in ExceptionOS](verification/comparison.png)
+
+If a partner manifest cannot be reached, the hosted guided demo uses its bundled GitHub Pages copy of the synthetic evidence. Look for “Demo mirror” in the network status and evidence history. These reads share the hub origin and do not demonstrate cross-origin execution. The network definitions still target the independent sites.

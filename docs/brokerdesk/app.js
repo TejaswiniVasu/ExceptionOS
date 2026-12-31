@@ -441,16 +441,33 @@ function confirmStep(label, body, confirm = "Confirm") {
     modal.showModal();
   });
 }
+async function discover(n) {
+  let base = origins[n];
+  const load = () => fetch(base + "/agent-manifest.json", {
+    signal: AbortSignal.timeout(4500),
+  });
+  let response;
+  let mirror = false;
+  try {
+    response = await load();
+  } catch (error) {
+    // Only the hosted synthetic demo has bundled read-only evidence mirrors.
+    if (!hosted || site !== 0 || !n) throw error;
+    base = origins[0] + "/" + roles[n].toLowerCase();
+    response = await load();
+    mirror = true;
+  }
+  if (!response.ok) throw Error("Partner unavailable");
+  const manifest = await response.json();
+  if (manifest.brand !== roles[n]) throw Error("Unexpected partner");
+  partnerState[n] = mirror ? "Demo mirror" : "Online";
+  return { base, manifest, mirror };
+}
 async function read(n, name) {
   if (db.offline.includes(n)) throw Error("Partner paused");
   stage = roles[n];
   render();
-  const base = origins[n],
-    manifest = await (
-      await fetch(base + "/agent-manifest.json", {
-        signal: AbortSignal.timeout(4500),
-      })
-    ).json();
+  const { base, manifest, mirror } = await discover(n);
   const url = new URL(manifest.actions.bridge, base + "/");
   if (
     url.origin !== new URL(base).origin ||
@@ -466,7 +483,7 @@ async function read(n, name) {
       requestId: crypto.randomUUID(),
     });
     if (data.id !== id || !data.source) throw Error("Invalid evidence");
-    log(row(), "Evidence received", data.source, roles[n]);
+    log(row(), mirror ? "Demo mirror evidence" : "Evidence received", data.source, roles[n]);
     return data;
   } finally {
     client.dispose();
@@ -773,8 +790,7 @@ render();
 Promise.all(
   origins.map(async (o, i) => {
     try {
-      const j = await (await fetch(o + "/agent-manifest.json")).json();
-      if (j.brand === roles[i]) partnerState[i] = "Online";
+      await discover(i);
     } catch {
       partnerState[i] = "Unavailable";
     }

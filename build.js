@@ -5,8 +5,8 @@ const hub = "https://tejaswinivasu.github.io/ExceptionOS";
 const bases = hosted
   ? [
       hub,
-      process.env.BROKER_URL || hub + "/brokerdesk",
-      process.env.VERIFY_URL || hub + "/verifyledger",
+      process.env.BROKER_URL || "https://exceptionos-brokerdesk-tv.pages.dev",
+      process.env.VERIFY_URL || "https://exceptionos-verifyledger-tv.pages.dev",
     ]
   : null;
 if (hosted && bases.some((b) => !b.startsWith("https://") || b.endsWith("/")))
