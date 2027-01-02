@@ -51,6 +51,12 @@ for (const [site, brand] of roles.entries()) {
       ",hosted=" +
       hosted,
   );
+  const peer = hosted && site === 0 ? "https://montbaga.github.io/agent-customs/agent_customs" : null;
+  if (peer) {
+    fs.copyFileSync("peer-inspector.js", dir + "peer-inspector.js");
+    write("index.html", fs.readFileSync(dir + "index.html", "utf8")
+      .replace("</body>", '<script type="module" src="peer-inspector.js"></script></body>'));
+  }
   const description = [
       "Investigate financial evidence, compare periods and inspect approved procedures.",
       "Inspect insurance declarations and prepare clarification requests.",
@@ -85,6 +91,7 @@ for (const [site, brand] of roles.entries()) {
           mock: false,
         },
     allowed_peers: [
+      ...(peer ? [new URL(peer).origin] : []),
       ...new Set(
         (site ? [origins[0]] : origins.slice(1)).map((u) => new URL(u).origin),
       ),
@@ -109,7 +116,7 @@ for (const [site, brand] of roles.entries()) {
       model_name: hosted ? "openai/gpt-oss-120b" : "qwen2.5-0.5b-instruct",
     },
     max_steps: 9,
-    link_labels: Object.fromEntries(partners.map((p, i) => [p, roles[i + 1]])),
+    link_labels: {...Object.fromEntries(partners.map((p, i) => [p, roles[i + 1]])), ...(peer ? {[peer]: "Agent Customs"} : {})},
     tools: agents[site]
       .map((agent, i) => ({
         name: agent,
@@ -128,12 +135,12 @@ for (const [site, brand] of roles.entries()) {
         instructions:
           "You are the " +
           agent +
-          ". Detect the latest user language (English, Hindi, Kannada, Tamil, Telugu, Marathi or Bengali). Reply in that language and script unless explicitly asked otherwise. Preserve IDs and figures. Use context for follow-ups. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners.",
+          ". Detect the latest user language (English, Hindi, Kannada, Tamil, Telugu, Marathi or Bengali). Reply in that language and script unless explicitly asked otherwise. Preserve IDs and figures. Use context for follow-ups. Ground answers in tools. Use case EX-1042 by default. Never approve, transfer private information or change policy. Report missing evidence. Ask before contacting partners." + (peer ? " Use Agent Customs only for explicit public network inspection. Never send case details or user text. Only inspect https://tejaswinivasu.github.io/ExceptionOS/exceptionos." : ""),
         tools: i
           ? ["website_" + names[i]]
           : site
             ? names.map((n) => "website_" + n)
-            : ["website_inspect_case", ...agents[0].slice(1), ...partners],
+            : ["website_inspect_case", ...agents[0].slice(1), ...partners, ...(peer ? [peer] : [])],
       }))
       .concat(
         names.map((n) => ({ name: "website_" + n, toolbox: "website_" + n })),

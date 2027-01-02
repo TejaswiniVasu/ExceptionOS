@@ -21,6 +21,7 @@
     "mock": false
   },
   "allowed_peers": [
+    "https://montbaga.github.io",
     "https://exceptionos-brokerdesk-tv.pages.dev",
     "https://exceptionos-verifyledger-tv.pages.dev"
   ],
