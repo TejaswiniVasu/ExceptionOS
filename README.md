@@ -67,8 +67,9 @@ Local HTTP is permitted for testing with a warning. A local pass does not establ
 
 [Public hub](verification/public.txt) · [BrokerDesk](verification/publicbrokerdesk.txt) · [VerifyLedger](verification/publicverifyledger.txt) · [Local model](verification/site0.txt)
 
-Earlier public reports used scripted checks with OpenRouter. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
+All three public origins passed Stage 1 on build fdc4cbd. The checker combined scripted interactions with one real Groq GPT-OSS-120B request per site. Each returned HTTP 200 and passed P2. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
 
 ![Two reporting periods in ExceptionOS](verification/comparison.png)
 
 If a partner manifest cannot be reached, the hosted guided demo uses its bundled GitHub Pages copy of the synthetic evidence. Look for “Demo mirror” in the network status and evidence history. These reads share the hub origin and do not demonstrate cross-origin execution. The network definitions still target the independent sites.
+
