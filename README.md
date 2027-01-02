@@ -49,6 +49,14 @@ The same-origin /v1/chat/completions adapter uses live CPU inference and structu
 
 Supervisor identity is simulated. The app stores workflow history in this browser's localStorage. It does not offer authentication, tamper-proof logging, arbitrary document ingestion, external messaging or a persistent institutional database. Clarification drafts and the read-only Case conversation support English, Hindi, Kannada, Tamil, Telugu, Marathi and Bengali. After investigating a case, open Ask network. Local Qwen classifies questions with the previous question for context. Explicit keywords take precedence. Translated templates use the selected case evidence for comparison, year, amount and next-step answers. The static build offers a keyword guide and an optional separate network assistant with model-dependent language support. Native scripts work best. Use the language selector for ambiguous Hindi and Marathi or transliterated text. Chat history stays in memory until reload. Never enter actual personal or business information.
 
+## Architecture and optional peer inspection
+
+![ExceptionOS architecture](verification/exceptionos_architecture.png)
+
+On the hosted coordinator, expand **Cross-team check** and choose **Allow one inspection**. [Agent Customs](https://montbaga.github.io/agent-customs/), a peer listed on the [Connections Map](https://worldwideagenticweb.org/connections-map/), runs inspect_agent_network through the read-only browser action bridge. This button sends the fixed public network URL and deep=false. No case details, chat or key are included. Optional Groq chat is a separate flow.
+
+[Live inspection](verification/peer.png) returned CLEARED with 16/16 peer checks. This report cannot approve a case. It is separate from Stage 1 and does not establish that the organizer has indexed this connection. Run node peer-test.mjs to repeat the consent and outage tests against the public site. Run node diagram.mjs to regenerate the diagram. Both use Chrome.
+
 ## Verification
 
 Run npm test for rule tests. With the three sites running, use npm run smoke, node live.js and node partners.js for Chrome checks. The last two exercise live inference. The HTML and generated bundles in dist are loopback-specific. The public build lives in docs. Verification files under verification/site*.txt describe the local edition.
@@ -67,7 +75,7 @@ Local HTTP is permitted for testing with a warning. A local pass does not establ
 
 [Public hub](verification/public.txt) · [BrokerDesk](verification/publicbrokerdesk.txt) · [VerifyLedger](verification/publicverifyledger.txt) · [Local model](verification/site0.txt)
 
-All three public origins passed Stage 1 on build fdc4cbd. The checker combined scripted interactions with one real Groq GPT-OSS-120B request per site. Each returned HTTP 200 and passed P2. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
+All three public origins passed Stage 1 on build d413f85. The checker combined scripted interactions with one real Groq GPT-OSS-120B request per site. Each returned HTTP 200 and passed P2. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
 
 ![Two reporting periods in ExceptionOS](verification/comparison.png)
 
