@@ -6,7 +6,7 @@
 
 ## Public and local editions
 
-The coordinator runs on GitHub Pages. BrokerDesk and VerifyLedger each run on an independent Cloudflare Pages origin. Optional network chat is configured for openrouter/free and requires your own key. Chat sends messages and tool results to the chosen provider. For private use choose the local edition. Use synthetic inputs only.
+The coordinator runs on GitHub Pages. BrokerDesk and VerifyLedger each run on an independent Cloudflare Pages origin. Optional network chat is configured for openai/gpt-oss-120b and requires your own Groq key. Chat sends messages and tool results to the chosen provider. For private use choose the local edition. Use synthetic inputs only.
 
 Run npm run public to rebuild docs. Set BROKER_URL and VERIFY_URL to the HTTPS bases of independently deployed partners without trailing slashes to publish a split-origin configuration. Headers for Cloudflare Pages are included.
 
@@ -67,7 +67,7 @@ Local HTTP is permitted for testing with a warning. A local pass does not establ
 
 [Public hub](verification/public.txt) · [BrokerDesk](verification/publicbrokerdesk.txt) · [VerifyLedger](verification/publicverifyledger.txt) · [Local model](verification/site0.txt)
 
-All three public checks passed with the real OpenRouter request skipped. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
+Earlier public reports used scripted checks with OpenRouter. The three local reports include the P2 real-model check. The guided workflow was separately exercised in Chrome from EX-1042 through escalation of EX-1044.
 
 ![Two reporting periods in ExceptionOS](verification/comparison.png)
 

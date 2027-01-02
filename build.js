@@ -75,8 +75,8 @@ for (const [site, brand] of roles.entries()) {
     ],
     llm_router: hosted
       ? {
-          base_url: "https://openrouter.ai/api/v1",
-          byok_router: "https://openrouter.ai/api/v1",
+          base_url: "https://api.groq.com/openai/v1",
+          byok_router: "https://api.groq.com/openai/v1",
           mock: false,
         }
       : {
@@ -106,7 +106,7 @@ for (const [site, brand] of roles.entries()) {
   write(name + ".network.json", {
     metadata,
     llm_config: {
-      model_name: hosted ? "openrouter/free" : "qwen2.5-0.5b-instruct",
+      model_name: hosted ? "openai/gpt-oss-120b" : "qwen2.5-0.5b-instruct",
     },
     max_steps: 9,
     link_labels: Object.fromEntries(partners.map((p, i) => [p, roles[i + 1]])),

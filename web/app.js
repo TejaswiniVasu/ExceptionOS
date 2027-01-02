@@ -878,6 +878,6 @@ try {
 $("#health").textContent =
   runtime +
   (hosted
-    ? " · The guided demo needs no key. Optional chat sends prompts and tool results to OpenRouter and its selected provider. Use synthetic data only. For private inference, run the local edition."
+    ? " · The guided demo needs no key. Optional chat sends prompts and tool results to Groq. Use synthetic data only. For private inference, run the local edition."
     : " · Local CPU only. Use synthetic data.");
 if (page === "Overview") render();
